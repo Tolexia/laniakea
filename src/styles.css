@@ -1,0 +1,472 @@
+:root {
+  --ink: #f3ead9;
+  --ink-soft: rgba(243, 234, 217, 0.66);
+  --ink-faint: rgba(243, 234, 217, 0.4);
+  --amber: #ffb86b;
+  --void: #03030a;
+  --hairline: rgba(243, 234, 217, 0.16);
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+
+  color: var(--ink);
+  background: var(--void);
+  font-family: var(--sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--void);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 1px solid var(--amber);
+  outline-offset: 4px;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.stage canvas {
+  display: block;
+  touch-action: none;
+}
+
+/* The overlay never blocks the scene: only its controls take pointer events. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-areas:
+    'masthead masthead'
+    '. .'
+    'card panel'
+    'credit credit';
+  gap: 1.25rem 2rem;
+  padding: clamp(1.25rem, 3vw, 2.75rem);
+}
+
+.masthead {
+  grid-area: masthead;
+  max-width: 30rem;
+  animation: rise 1.8s ease-out both;
+}
+
+.masthead__eyebrow,
+.card__eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.masthead__title {
+  margin: 0.35rem 0 0.6rem -0.04em;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 40px rgba(255, 170, 90, 0.35);
+}
+
+.masthead__lede {
+  margin: 0;
+  max-width: 22rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-shadow:
+    0 0 6px var(--void),
+    0 0 14px var(--void);
+}
+
+.status {
+  position: absolute;
+  inset: 50% 0 auto;
+  margin: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
+.card {
+  grid-area: card;
+  align-self: end;
+  max-width: 24rem;
+  padding: 0.9rem 1.1rem 1rem 1rem;
+  margin: 0 0 -1rem -1rem;
+  border-left: 1px solid var(--hairline);
+  /* Keeps the text readable when a filament passes behind it. */
+  background: linear-gradient(90deg, rgba(3, 3, 10, 0.72), rgba(3, 3, 10, 0.4));
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+  animation: rise 1.8s 0.3s ease-out both;
+}
+
+.card__title {
+  margin: 0.3rem 0 0.1rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.7rem;
+  line-height: 1.15;
+}
+
+.card__meta {
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+}
+
+.card__text {
+  margin: 0 0 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.card__back {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.card__back:hover {
+  color: var(--ink);
+}
+
+.card__hint {
+  margin: 0.9rem 0 0;
+  font-size: 0.76rem;
+  color: var(--ink-faint);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.8rem;
+  margin: 0.7rem 0 0;
+}
+
+.facts dt {
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.facts dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--serif);
+  font-size: 1.08rem;
+}
+
+.facts sup {
+  font-size: 0.6em;
+}
+
+.panel {
+  grid-area: panel;
+  align-self: end;
+  display: grid;
+  gap: 0.9rem;
+  justify-items: end;
+  pointer-events: auto;
+  animation: rise 1.8s 0.5s ease-out both;
+}
+
+.legend {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  transition: opacity 0.4s;
+}
+
+.legend li.is-muted {
+  opacity: 0.3;
+}
+
+.legend__swatch {
+  order: 1;
+  width: 2.2rem;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.toggles {
+  display: flex;
+  gap: 1.1rem;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  transition: color 0.25s;
+}
+
+.toggle:hover,
+.toggle[aria-pressed='true'] {
+  color: var(--ink);
+}
+
+.toggle__mark {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: background 0.25s;
+}
+
+.toggle[aria-pressed='true'] .toggle__mark {
+  background: var(--amber);
+  border-color: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+}
+
+.credit {
+  grid-area: credit;
+  margin: 0;
+  font-size: 0.66rem;
+  color: var(--ink-faint);
+}
+
+/* Landmark labels live inside the canvas container, pinned by drei's Html. */
+.landmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 0;
+  height: 0;
+  white-space: nowrap;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(243, 234, 217, 0.86);
+  animation: fade 2.4s 3.5s ease-out both;
+}
+
+/* Minor landmarks appear as the camera moves in, long after the intro. */
+.landmark--minor {
+  animation: fade 0.8s ease-out both;
+}
+
+.landmark__dot {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+}
+
+/* Generous hit area around the marker. */
+.landmark__dot::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+
+.landmark__name {
+  position: absolute;
+  top: -0.62em;
+  left: 14px;
+  padding: 0.1em 0;
+  line-height: 1.24;
+  text-shadow:
+    0 0 3px var(--void),
+    0 0 8px var(--void),
+    0 0 16px var(--void);
+  transition: color 0.25s;
+}
+
+.landmark--left .landmark__name {
+  left: auto;
+  right: 14px;
+}
+
+/* Hairline joining the marker to its name. */
+.landmark__name::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -9px;
+  width: 6px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.landmark--left .landmark__name::before {
+  left: auto;
+  right: -9px;
+}
+
+.landmark--neighbour {
+  color: rgba(200, 214, 255, 0.8);
+}
+
+.landmark:hover,
+.landmark.is-selected {
+  color: var(--ink);
+}
+
+.landmark.is-selected .landmark__dot {
+  background: var(--amber);
+  border-color: var(--amber);
+  box-shadow: 0 0 10px var(--amber);
+}
+
+.landmark--attractor {
+  color: var(--amber);
+}
+
+.landmark--home {
+  color: #fff;
+}
+
+.landmark--home .landmark__dot {
+  background: #fff;
+  border-color: #fff;
+}
+
+/* "You are here": a ring pulsing out of the Milky Way. */
+.landmark--home .landmark__dot::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  animation: ping 2.6s ease-out infinite;
+}
+
+@keyframes ping {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(5.5);
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .overlay {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'masthead'
+      '.'
+      'card'
+      'panel'
+      'credit';
+    gap: 0.9rem;
+  }
+
+  .masthead__lede,
+  .card__hint,
+  .legend {
+    display: none;
+  }
+
+  .panel {
+    justify-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead,
+  .card,
+  .panel,
+  .landmark,
+  .status,
+  .landmark--home .landmark__dot::after {
+    animation: none;
+  }
+}
