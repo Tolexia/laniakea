@@ -222,7 +222,7 @@ export const LANDMARKS: Landmark[] = [
     basin: 'shapley',
     position: SHAPLEY,
     richness: 1.2,
-    anchor: 'left',
+    anchor: 'right',
     blurb:
       'The most massive concentration of galaxies in the nearby universe. Laniakea as a whole is being pulled in its direction.',
   },
