@@ -92,15 +92,23 @@ function CameraRig({ focus, rotating }: CameraRigProps) {
  * On wide screens the title block owns the left edge: slide the picture a
  * little to the right so the basin is centred in what is left.
  */
-function Framing() {
-  const camera = useThree((state) => state.camera) as THREE.PerspectiveCamera;
-  const width = useThree((state) => state.size.width);
-  const height = useThree((state) => state.size.height);
+function Framing({ centred }: { centred: boolean }) {
+  // Share of the width the picture is slid by; eased so hiding the interface recentres smoothly.
+  const shift = useRef(0);
+  const applied = useRef(-1);
 
-  useEffect(() => {
-    if (width >= 1100) camera.setViewOffset(width, height, -width * 0.06, 0, width, height);
-    else camera.clearViewOffset();
-  }, [camera, width, height]);
+  useFrame(({ camera, size }, delta) => {
+    const target = !centred && size.width >= 1100 ? 0.06 : 0;
+    shift.current += (target - shift.current) * Math.min(1, delta * 5);
+    if (Math.abs(target - shift.current) < 0.0005) shift.current = target;
+    // Reapply on resize too: the offset is expressed in pixels.
+    const key = shift.current + size.width * 7 + size.height * 13;
+    if (key === applied.current) return;
+    applied.current = key;
+    const perspective = camera as THREE.PerspectiveCamera;
+    if (shift.current === 0) perspective.clearViewOffset();
+    else perspective.setViewOffset(size.width, size.height, -size.width * shift.current, 0, size.width, size.height);
+  });
 
   return null;
 }
@@ -111,10 +119,19 @@ interface ExperienceProps {
   rotating: boolean;
   showLabels: boolean;
   showNeighbours: boolean;
+  interfaceHidden: boolean;
   onSelect: (id: string) => void;
 }
 
-export function Experience({ flow, focus, rotating, showLabels, showNeighbours, onSelect }: ExperienceProps) {
+export function Experience({
+  flow,
+  focus,
+  rotating,
+  showLabels,
+  showNeighbours,
+  interfaceHidden,
+  onSelect,
+}: ExperienceProps) {
   return (
     <Canvas
       flat
@@ -123,7 +140,7 @@ export function Experience({ flow, focus, rotating, showLabels, showNeighbours, 
       camera={{ position: INITIAL_POSITION, up: [0, 0, 1], fov: 42, near: 1, far: 5000 }}
     >
       <color attach="background" args={['#03030a']} />
-      <Framing />
+      <Framing centred={interfaceHidden} />
       <CameraRig focus={focus} rotating={rotating} />
 
       {flow && (

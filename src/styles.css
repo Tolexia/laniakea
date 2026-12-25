@@ -63,6 +63,15 @@ button:focus-visible {
   inset: 0;
   z-index: 30;
   pointer-events: none;
+}
+
+/* Everything the visitor can hide to see the scene alone. */
+.chrome {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: auto 1fr auto auto;
@@ -73,6 +82,61 @@ button:focus-visible {
     'credit credit';
   gap: 1.25rem 2rem;
   padding: clamp(1.25rem, 3vw, 2.75rem);
+}
+
+.chrome.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s 0.5s;
+}
+
+.interface-toggle {
+  position: absolute;
+  top: clamp(1.25rem, 3vw, 2.75rem);
+  right: clamp(1.25rem, 3vw, 2.75rem);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  color: var(--ink-soft);
+  background: rgba(3, 3, 10, 0.45);
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+  transition:
+    color 0.25s,
+    border-color 0.25s,
+    opacity 0.5s;
+}
+
+.interface-toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.interface-toggle:hover,
+.interface-toggle:focus-visible {
+  color: var(--ink);
+  border-color: var(--ink-faint);
+}
+
+/* Once the interface is gone, the button itself steps back. */
+.interface-toggle[aria-pressed='true'] {
+  opacity: 0.6;
+}
+
+.interface-toggle[aria-pressed='true']:hover,
+.interface-toggle[aria-pressed='true']:focus-visible {
+  opacity: 1;
 }
 
 .masthead {
@@ -438,7 +502,7 @@ button:focus-visible {
 }
 
 @media (max-width: 720px) {
-  .overlay {
+  .chrome {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       'masthead'

@@ -42,6 +42,8 @@ lines stop and the blue ones begin.
   in.
 - **Names**, **Neighbours** and **Rotation** toggle the labels, the neighbouring
   basins and the slow spin of the camera.
+- The eye button in the top right corner, or the **H** key, hides the interface
+  to leave the scene alone.
 
 ## Running it
 
