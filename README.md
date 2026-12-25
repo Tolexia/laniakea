@@ -4,7 +4,9 @@ An interactive, creative map of **Laniakea**, our home supercluster: about
 100,000 galaxies spread over 520 million light-years, all drifting toward the
 same point, the Great Attractor.
 
-![Laniakea and its neighbouring basins](docs/preview.jpg)
+**[Open the map →](https://tolexia.github.io/laniakea/)**
+
+[![Laniakea and its neighbouring basins](docs/preview.jpg)](https://tolexia.github.io/laniakea/)
 
 ## The idea
 
@@ -48,7 +50,9 @@ npm install
 npm run dev
 ```
 
-`npm run build` type-checks and writes the production bundle to `dist/`.
+`npm run build` type-checks and writes the production bundle to `dist/`. Every
+push to `main` is built and published to GitHub Pages by
+`.github/workflows/deploy.yml`.
 
 ## How it is made
 
